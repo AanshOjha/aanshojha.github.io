@@ -130,7 +130,7 @@
           
           <!-- Social Links -->
           <div>
-            <h4 class="font-semibold text-white mb-4">Follow Me</h4>
+            <h4 class="font-semibold text-white mb-4">Find me here too:</h4>
             <div class="flex space-x-4">
               <a
                 href={personalInfo.github}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Menu, X, Home, User, Briefcase, Code, Mail } from 'lucide-svelte';
+  import { Menu, X, Home, User, Briefcase, Code, Mail, Award } from 'lucide-svelte';
   
   let isMenuOpen = $state(false);
   let activeSection = $state('home');
@@ -8,6 +8,7 @@
     { id: 'home', label: 'Home', icon: Home },
     { id: 'about', label: 'About', icon: User },
     { id: 'experience', label: 'Experience', icon: Briefcase },
+    { id: 'education', label: 'Education', icon: Award },
     { id: 'projects', label: 'Projects', icon: Code },
     { id: 'contact', label: 'Contact', icon: Mail }
   ];
@@ -28,7 +29,7 @@
       if (element) {
         const rect = element.getBoundingClientRect();
         // Account for navigation bar height (64px + some offset)
-        if (rect.top <= 120 && rect.bottom >= 120) {
+        if (rect.top <= 100 && rect.bottom >= 100) {
           activeSection = section;
           break;
         }
@@ -37,11 +38,11 @@
   }
 </script>
 
-<svelte:window on:scroll={handleScroll} />
+<svelte:window onscroll={handleScroll} />
 
-<nav class="fixed top-0 left-0 right-0 z-[9999] bg-dark-900/95 backdrop-blur-md border-b border-white/10 shadow-lg">
-  <div class="container-max section-padding">
-    <div class="flex items-center justify-between h-16">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-dark-900/80 backdrop-blur-md border-b border-white/10">
+  <div class="container-max">
+    <div class="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
       <!-- Logo -->
       <button 
         onclick={() => scrollToSection('home')}
@@ -51,11 +52,11 @@
       </button>
 
       <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center space-x-8">
+      <div class="hidden md:flex items-center space-x-2 lg:space-x-6">
         {#each navItems as item}
           <button
             onclick={() => scrollToSection(item.id)}
-            class="flex items-center space-x-2 px-3 py-2 rounded-lg transition-all duration-300 hover:bg-white/10
+            class="flex items-center space-x-1.5 px-2 lg:px-3 py-2 rounded-lg transition-all duration-300 hover:bg-white/10
                    {activeSection === item.id ? 'text-primary-400 bg-white/5' : 'text-gray-300 hover:text-white'}"
           >
             <svelte:component this={item.icon} size={18} />

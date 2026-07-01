@@ -1,34 +1,39 @@
+import cloud from "lucide-svelte/icons/cloud";
+import workflow from "lucide-svelte/icons/workflow";
+
 // Portfolio data - customize this with your actual information
 export const personalInfo = {
   name: "Aansh Ojha",
-  title: "Software Developer",
   email: "aansh.ojha@outlook.com",
   linkedIn: "https://linkedin.com/in/aansh-ojha",
   github: "https://github.com/AanshOjha",
-  website: "https://aanshojha.me"
+  leetcode: "https://leetcode.com/u/aanshojha/",
+  youtube: "https://www.youtube.com/@AanshOfficial",
+  hashnode: "https://aanshojha.hashnode.dev/",
+  devto: "https://dev.to/aanshojha",
+  website: "https://aanshojha.github.io"
 };
 
 export const about = {
-  summary: "Software developer with expertise in modern web technologies and a strong foundation in computer science. Dedicated to creating efficient, scalable solutions and continuously learning new technologies.",
+  summary: "I'm a Software Engineer passionate about building intelligent, scalable applications. With experience in AI, ML, cloud platforms, and distributed systems, I enjoy turning complex ideas into reliable software. Whether it's developing AI-powered products, designing efficient APIs, or optimizing system performance, I'm always focused on creating practical solutions that are clean, scalable, and user-centric.",
   highlights: [
-    'Proficient in languages like Java and Python for designing and implementing scalable backend systems and APIs.',
-    'Experienced with DevOps technologies like Kubernetes and Docker on cloud platforms including AWS and Microsoft Azure.',
-    'Developed and integrated Large Language Models (LLMs) to create advanced features like chat widgets and dynamic HTML generation.',
-    'Architected full-stack applications using microservices and AWS cloud-native architectures , including a photo management platform and an automated billing system.'
+    "Building intelligent applications with LLMs, RAG, embeddings, and multimodal AI.",
+    "Experienced in designing scalable backend applications with FastAPI, PostgreSQL, Redis, Docker, REST APIs, and asynchronous architectures.",
+    "Delivered measurable performance improvements—52% lower response latency, 40% fewer LLM calls, and built enterprise AI integrations across 20+ data sources.",
   ]
 };
 
 export const experience = [
   {
-    title: "AI Backend Developer",
+    title: "AI Engineer Intern",
     company: "SmartCard AI",
     location: "Remote",
     duration: "Nov 2024 - May 2025",
     description: [
-        "Integrated Large Language Models (LLMs) for advanced features like chat widgets and dynamic HTML generation. Worked closely with cross-functional teams for the development of an intent recognition module.",
-        "Designed and implemented robust backend systems in Python, including building and testing APIs for database connections, file management, and API integrations."
+      "Designed and implemented multimodal AI ingestion pipelines using embeddings, computer vision, asynchronous processing, and secure REST APIs for structured insights, powering real-time dashboards and conversational analytics.",
+      "Engineered the backend of an AI-powered analytics platform by integrating Google Gemini and developing scalable connectors for 20+ structured and unstructured data sources—including databases, Office documents, images, audio, and video—enabling unified natural-language querying across enterprise data."
     ],
-    technologies: ["Flask", "Python", "MySQL", "Gemini"]
+    technologies: ["Gemini LLM", "Python", "Computer Vision"]
   }
 ];
 
@@ -37,19 +42,35 @@ export const education = [
     degree: "Bachelor of Technology (B.Tech) in Computer Science and Engineering",
     school: "Dr. APJ Abdul Kalam Technical University",
     duration: "2023 - 2027",
-    gpa: "8.1"
+    gpa: "8.1",
+    location: "Lucknow, Uttar Pradesh"
   }
 ];
 
 export const skills = {
   "Programming Languages": ["Python", "Java", "C", "JavaScript", "Bash", "SQL"],
-  "DevOps Technologies": ["Kubernetes", "Docker", "Git", "CI/CD", "Terraform (learning)"],
-  "Cloud Platforms": ["AWS", "Microsoft Azure"],
-  "Other": ["Data Structures & Algorithms", "Flask", "MySQL", "OOPs"],
-  "Soft Skills": ["Problem Solving", "Team Collaboration", "Communication", "Project Management"]
+  "AI/ML": ["OpenAI API", "LangChain", "RAG", "Transformers", "Model Fine-tuning"],
+  "Frameworks": ["FastAPI", "Flask", "Spring Boot"],
+  "Databases": ["PostgreSQL", "MySQL", "Redis", "Qdrant", "ChromaDB", "pgvector" ],
+  "DevOps Technologies": ["Kubernetes", "Docker", "Git", "CI/CD", "Linux"],
+  "Cloud Platforms": ["AWS", "Microsoft Azure"]
 };
 
 export const projects = [
+  {
+    title: "Yggdrasil AI Workspace",
+    description: "An AI workspace that enhances LLMs with persistent memory, specialized skills, and intelligent caching for faster, context-aware task execution.",
+    technologies: ["FastAPI", "Redis", "BM25", "Skills", "MCP", "PostgreSQL", "OpenAI", "Docker", "React/Vite"],
+    features: [
+      "Document Persistence & Memory: The system supports persistent document uploads and conversation history, allowing the AI to recall previous uploads and interactions across different chat sessions.",
+      "Skill-Based Routing: The AI uses a modular routing system to handle specialized tasks. By analyzing user intent, it triggers specific skills defined in `skills.md` (e.g., Code Review, Interview Coach, Resume Review) to provide context-aware responses.",
+      "Hybrid Semantic Caching: A standout feature is the use of Redis-based caching combined with vector embeddings and BM25 keyword matching. This approach reduced average response latency from 18.39s to 8.74s (a 52% improvement) and achieved a 40% cache hit rate, significantly lowering token usage and operational costs.",
+      "GitHub MCP Integration: The project integrates with the GitHub Model Context Protocol (MCP) server, allowing the AI to interact directly with repositories to list files, create commits, and manage issues."
+    ],
+    github: "https://github.com/AanshOjha/Yggdrasil-AI",
+    demo: "#",
+    image: "yggdrasil.png"
+  },
   {
     title: "AlgoTrade: Algorithmic Trading & Backtesting Platform",
     description: "A comprehensive full-stack trading application featuring a FastAPI backend with advanced backtesting capabilities and a Vue.js frontend with interactive charts and real-time analysis. Built for testing and analyzing multiple trading strategies with historical market data.",
@@ -63,6 +84,20 @@ export const projects = [
     github: "https://github.com/AanshOjha/AlgoTrade",
     demo: "#",
     image: "algotrade.jpeg"
+  },
+  {
+    title: "RecruiterIQ: Recruitment Intelligence Platform",
+    description: "RecruiterIQ is a Python-powered recruitment intelligence platform that streamlines candidate evaluation and improves hiring decisions through data-driven insights.",
+    technologies: ["Python"],
+    features: [
+        "Intelligent candidate analysis to quickly identify best-fit applicants from large talent pools.",
+        "Granular role-based access control (RBAC) across Super Admin, HR Manager, Recruiter, HR Intern/Sourcer, and Hiring Manager with clearly separated permissions.",
+        "End-to-end recruitment workflow efficiency, reducing manual screening effort and saving hiring time.",
+        "Audit logging and operational traceability to track user actions and data changes for accountability and better compliance."
+    ],
+    github: "https://github.com/AanshOjha/RecruiterIQ",
+    demo: "#",
+    image: "#"
   },
   {
     title: "PhotoVault: Photo Management Platform",
@@ -107,6 +142,6 @@ export const certifications = [
     issuer: "Udemy",
     date: "2024",
     credentialId: "XXXX-XXXX-XXXX-XXXX",
-    link: "https://drive.google.com/file/d/1VSRrX2zmDfQW4-D-PSSy-DHIA9uo3ilz/view?usp=sharing"
+    link: "https://drive.google.com/file/d/1O06YEKN8yjweqIwsbXOz1_gOvAWbVxUH/view?usp=drive_link"
   }
 ];

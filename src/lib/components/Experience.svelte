@@ -3,14 +3,16 @@
   import { MapPin, Calendar, Briefcase } from 'lucide-svelte';
   import { experience, education, certifications } from '../data.js';
   
-  let sectionVisible = $state(false);
+  let experienceVisible = $state(false);
+  let educationVisible = $state(false);
   
   onMount(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && entry.intersectionRatio > 0.1) {
-            sectionVisible = true;
+            if (entry.target.id === 'experience') experienceVisible = true;
+            if (entry.target.id === 'education') educationVisible = true;
           }
         });
       },
@@ -24,34 +26,35 @@
     if (experienceSection) {
       observer.observe(experienceSection);
     }
+
+    const educationSection = document.getElementById('education');
+    if (educationSection) {
+      observer.observe(educationSection);
+    }
   });
 </script>
 
 <section id="experience" class="py-20">
   <div class="container-max section-padding">
     <!-- Section Header -->
-    <div class="text-center mb-16 {sectionVisible ? 'animate-slide-up' : 'opacity-0'}">
+    <div class="text-center mb-16 {experienceVisible ? 'animate-slide-up' : 'opacity-0'}">
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-        My <span class="gradient-text">Journey</span>
+        Professional <span class="gradient-text">Experience</span>
       </h2>
       <p class="text-xl text-gray-300 max-w-2xl mx-auto">
-        A timeline of my professional experience, education, and achievements.
+        A timeline of my work experience, roles, and technical contributions.
       </p>
     </div>
     
     <!-- Experience Timeline -->
-    <div class="mb-20">
-      <h3 class="text-2xl font-bold mb-8 text-center {sectionVisible ? 'animate-slide-up' : 'opacity-0'}" style="animation-delay: 0.2s;">
-        Professional <span class="gradient-text">Experience</span>
-      </h3>
-      
+    <div class="mb-12">
       <div class="relative">
         <!-- Timeline Line -->
         <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-500 to-purple-600 transform md:-translate-x-1/2"></div>
         
         {#each experience as job, index}
           <div 
-            class="relative flex items-center mb-12 {sectionVisible ? 'animate-slide-up' : 'opacity-0'}"
+            class="relative flex items-center mb-12 {experienceVisible ? 'animate-slide-up' : 'opacity-0'}"
             style="animation-delay: {0.4 + index * 0.2}s;"
           >
             <!-- Timeline Dot -->
@@ -98,11 +101,25 @@
         {/each}
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Education & Certifications Section -->
+<section id="education" class="py-20 bg-dark-800/30">
+  <div class="container-max section-padding">
+    <!-- Section Header -->
+    <div class="text-center mb-16 {educationVisible ? 'animate-slide-up' : 'opacity-0'}">
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+        Education & <span class="gradient-text">Certifications</span>
+      </h2>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        My academic background and verified professional credentials.
+      </p>
+    </div>
     
-    <!-- Education & Certifications -->
     <div class="grid lg:grid-cols-2 gap-12">
       <!-- Education -->
-      <div class="{sectionVisible ? 'animate-slide-left' : 'opacity-0'}" style="animation-delay: 0.8s;">
+      <div class="{educationVisible ? 'animate-slide-left' : 'opacity-0'}" style="animation-delay: 0.2s;">
         <h3 class="text-2xl font-bold mb-6 text-center lg:text-left">
           <span class="gradient-text">Education</span>
         </h3>
@@ -142,7 +159,7 @@
       </div>
       
       <!-- Certifications -->
-      <div class="{sectionVisible ? 'animate-slide-right' : 'opacity-0'}" style="animation-delay: 1s;">
+      <div class="{educationVisible ? 'animate-slide-right' : 'opacity-0'}" style="animation-delay: 0.4s;">
         <h3 class="text-2xl font-bold mb-6 text-center lg:text-left">
           <span class="gradient-text">Certifications</span>
         </h3>
@@ -153,8 +170,8 @@
               href={cert.link}
               target="_blank"
               rel="noopener noreferrer"
-              class="block card-glass p-6 hover:bg-white/10 transition-all duration-300 transform hover:scale-105 cursor-pointer group {sectionVisible ? 'animate-slide-up' : 'opacity-0'}"
-              style="animation-delay: {1.2 + index * 0.1}s;"
+              class="block card-glass p-6 hover:bg-white/10 transition-all duration-300 transform hover:scale-105 cursor-pointer group {educationVisible ? 'animate-slide-up' : 'opacity-0'}"
+              style="animation-delay: {0.6 + index * 0.1}s;"
             >
               <div class="flex items-center justify-between">
                 <!-- Certificate Details -->
