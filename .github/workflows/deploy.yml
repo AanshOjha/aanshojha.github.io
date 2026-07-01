@@ -34,6 +34,7 @@ jobs:
         env:
           BASE_PATH: '/portfolio'
           NODE_ENV: 'production'
+          VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
         run: |
           npm run build
           touch dist/.nojekyll

@@ -34,28 +34,52 @@
     }
   });
   
-  function handleSubmit(event: Event) {
+  async function handleSubmit(event: Event) {
     event.preventDefault();
     isSubmitting = true;
+    submitStatus = 'idle';
     
-    // Simulate form submission
-    setTimeout(() => {
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "",
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message
+        })
+      });
+
+      const result = await response.json();
+
+      if (response.status === 200) {
+        submitStatus = 'success';
+        // Reset form
+        formData = {
+          name: '',
+          email: '',
+          subject: '',
+          message: ''
+        };
+      } else {
+        console.error("Form submission error:", result);
+        submitStatus = 'error';
+      }
+    } catch (error) {
+      console.error("Network error during form submission:", error);
+      submitStatus = 'error';
+    } finally {
       isSubmitting = false;
-      submitStatus = 'success';
-      
-      // Reset form
-      formData = {
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      };
-      
-      // Reset status after 3 seconds
+      // Reset status after 5 seconds
       setTimeout(() => {
         submitStatus = 'idle';
-      }, 3000);
-    }, 2000);
+      }, 5000);
+    }
   }
   
   const contactMethods = [
@@ -171,6 +195,10 @@
           {#if submitStatus === 'success'}
             <div class="bg-green-500/20 border border-green-500/30 rounded-lg p-4 mb-6 animate-bounce-in">
               <p class="text-green-400 font-medium">Thank you! Your message has been sent successfully.</p>
+            </div>
+          {:else if submitStatus === 'error'}
+            <div class="bg-red-500/20 border border-red-500/30 rounded-lg p-4 mb-6 animate-bounce-in">
+              <p class="text-red-400 font-medium">Oops! Something went wrong. Please check your network or email directly.</p>
             </div>
           {/if}
           
