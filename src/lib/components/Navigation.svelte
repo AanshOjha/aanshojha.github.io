@@ -54,12 +54,13 @@
       <!-- Desktop Navigation -->
       <div class="hidden md:flex items-center space-x-2 lg:space-x-6">
         {#each navItems as item}
+          {@const Icon = item.icon}
           <button
             onclick={() => scrollToSection(item.id)}
             class="flex items-center space-x-1.5 px-2 lg:px-3 py-2 rounded-lg transition-all duration-300 hover:bg-white/10
                    {activeSection === item.id ? 'text-primary-400 bg-white/5' : 'text-gray-300 hover:text-white'}"
           >
-            <svelte:component this={item.icon} size={18} />
+            <Icon size={18} />
             <span class="font-medium">{item.label}</span>
           </button>
         {/each}
@@ -83,12 +84,13 @@
       <div class="md:hidden py-4 border-t border-white/10 animate-slide-down">
         <div class="flex flex-col space-y-2">
           {#each navItems as item}
+            {@const Icon = item.icon}
             <button
               onclick={() => scrollToSection(item.id)}
               class="flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-300 hover:bg-white/10
                      {activeSection === item.id ? 'text-primary-400 bg-white/5' : 'text-gray-300'}"
             >
-              <svelte:component this={item.icon} size={20} />
+              <Icon size={20} />
               <span class="font-medium">{item.label}</span>
             </button>
           {/each}

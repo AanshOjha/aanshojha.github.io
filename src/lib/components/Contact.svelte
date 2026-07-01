@@ -107,12 +107,13 @@
           <!-- Contact Methods -->
           <div class="space-y-6 mb-8">
             {#each contactMethods as method, index}
+              {@const Icon = method.icon}
               <div 
                 class="flex items-center space-x-4 p-4 rounded-lg hover:bg-white/5 transition-colors duration-300 {sectionVisible ? 'animate-slide-right' : 'opacity-0'}"
                 style="animation-delay: {0.4 + index * 0.1}s;"
               >
                 <div class="p-3 bg-white/10 rounded-lg">
-                  <svelte:component this={method.icon} size={24} class={method.color} />
+                  <Icon size={24} class={method.color} />
                 </div>
                 <div>
                   <h4 class="font-semibold text-white">{method.title}</h4>

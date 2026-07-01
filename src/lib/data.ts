@@ -37,7 +37,16 @@ export const experience = [
   }
 ];
 
-export const education = [
+export interface EducationItem {
+  degree: string;
+  school: string;
+  duration: string;
+  gpa?: string;
+  location: string;
+  coursework?: string[];
+}
+
+export const education: EducationItem[] = [
   {
     degree: "Bachelor of Technology (B.Tech) in Computer Science and Engineering",
     school: "Dr. APJ Abdul Kalam Technical University",
@@ -47,13 +56,52 @@ export const education = [
   }
 ];
 
-export const skills = {
-  "Programming Languages": ["Python", "Java", "C", "JavaScript", "Bash", "SQL"],
-  "AI/ML": ["OpenAI API", "LangChain", "RAG", "Transformers", "Model Fine-tuning"],
-  "Frameworks": ["FastAPI", "Flask", "Spring Boot"],
-  "Databases": ["PostgreSQL", "MySQL", "Redis", "Qdrant", "ChromaDB", "pgvector" ],
-  "DevOps Technologies": ["Kubernetes", "Docker", "Git", "CI/CD", "Linux"],
-  "Cloud Platforms": ["AWS", "Microsoft Azure"]
+export interface SkillItem {
+  name: string;
+  icon: string;
+  color?: string;
+}
+
+export const skills: Record<string, SkillItem[]> = {
+  "Programming Languages": [
+    { name: "Python", icon: "https://skillicons.dev/icons?i=py", color: "from-blue-400 to-yellow-400" },
+    { name: "Java", icon: "https://skillicons.dev/icons?i=java", color: "from-orange-500 to-red-500" },
+    { name: "C", icon: "https://skillicons.dev/icons?i=c", color: "from-blue-500 to-indigo-500" },
+    { name: "JavaScript", icon: "https://skillicons.dev/icons?i=js", color: "from-yellow-400 to-yellow-600" },
+    { name: "Bash", icon: "https://skillicons.dev/icons?i=bash", color: "from-green-400 to-emerald-600" },
+    { name: "SQL", icon: "https://skillicons.dev/icons?i=mysql", color: "from-blue-400 to-cyan-500" }
+  ],
+  "AI/ML": [
+    { name: "OpenAI API", icon: "https://img.icons8.com/fluency/48/chatgpt.png", color: "from-teal-400 to-emerald-500" },
+    { name: "LangChain", icon: "https://img.icons8.com/color/48/parrot.png", color: "from-green-400 to-blue-500" },
+    { name: "RAG", icon: "https://img.icons8.com/fluency/48/data-configuration.png", color: "from-purple-400 to-indigo-500" },
+    { name: "Transformers", icon: "https://img.icons8.com/color/48/bot.png", color: "from-yellow-400 to-orange-500" },
+    { name: "Model Fine-tuning", icon: "https://skillicons.dev/icons?i=pytorch", color: "from-red-400 to-orange-500" }
+  ],
+  "Frameworks": [
+    { name: "FastAPI", icon: "https://skillicons.dev/icons?i=fastapi", color: "from-teal-400 to-cyan-500" },
+    { name: "Flask", icon: "https://skillicons.dev/icons?i=flask", color: "from-gray-300 to-white" },
+    { name: "Spring Boot", icon: "https://skillicons.dev/icons?i=spring", color: "from-green-400 to-emerald-500" }
+  ],
+  "Databases": [
+    { name: "PostgreSQL", icon: "https://skillicons.dev/icons?i=postgres", color: "from-blue-400 to-indigo-600" },
+    { name: "MySQL", icon: "https://skillicons.dev/icons?i=mysql", color: "from-blue-400 to-orange-400" },
+    { name: "Redis", icon: "https://skillicons.dev/icons?i=redis", color: "from-red-500 to-rose-600" },
+    { name: "Qdrant", icon: "https://img.icons8.com/fluency/48/bullseye.png", color: "from-red-400 to-purple-500" },
+    { name: "ChromaDB", icon: "https://img.icons8.com/color/48/color-palette.png", color: "from-orange-400 to-yellow-500" },
+    { name: "pgvector", icon: "https://skillicons.dev/icons?i=postgres", color: "from-indigo-400 to-purple-500" }
+  ],
+  "DevOps Technologies": [
+    { name: "Kubernetes", icon: "https://skillicons.dev/icons?i=kubernetes", color: "from-blue-500 to-cyan-400" },
+    { name: "Docker", icon: "https://skillicons.dev/icons?i=docker", color: "from-blue-400 to-sky-500" },
+    { name: "Git", icon: "https://skillicons.dev/icons?i=git", color: "from-orange-500 to-red-500" },
+    { name: "CI/CD", icon: "https://skillicons.dev/icons?i=githubactions", color: "from-blue-400 to-purple-500" },
+    { name: "Linux", icon: "https://skillicons.dev/icons?i=linux", color: "from-yellow-400 to-amber-500" }
+  ],
+  "Cloud Platforms": [
+    { name: "AWS", icon: "https://skillicons.dev/icons?i=aws", color: "from-amber-400 to-orange-500" },
+    { name: "Microsoft Azure", icon: "https://skillicons.dev/icons?i=azure", color: "from-blue-400 to-sky-600" }
+  ]
 };
 
 export const projects = [

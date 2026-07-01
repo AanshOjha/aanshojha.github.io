@@ -90,13 +90,14 @@
       <div class="space-y-6 {sectionVisible ? 'animate-slide-right' : 'opacity-0'}" style="animation-delay: 0.4s;">
         <h3 class="text-2xl font-bold mb-6 text-center lg:text-left">What I Value</h3>
         {#each values as value, index}
+          {@const Icon = value.icon}
           <div 
             class="card-glass p-6 {sectionVisible ? 'animate-slide-up' : 'opacity-0'}" 
             style="animation-delay: {0.6 + index * 0.1}s;"
           >
             <div class="flex items-start space-x-4">
               <div class="p-3 bg-primary-500/20 rounded-lg">
-                <svelte:component this={value.icon} size={24} class="text-primary-400" />
+                <Icon size={24} class="text-primary-400" />
               </div>
               <div>
                 <h4 class="text-lg font-semibold mb-2 text-white">{value.title}</h4>
@@ -121,9 +122,27 @@
             style="animation-delay: {1 + categoryIndex * 0.1}s;"
           >
             <h4 class="text-lg font-semibold mb-4 text-primary-400">{category}</h4>
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap gap-2.5">
               {#each skillList as skill}
-                <span class="skill-tag">{skill}</span>
+                {#if typeof skill === 'string'}
+                  <span class="skill-tag">{skill}</span>
+                {:else}
+                  <div class="group relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-sm font-medium bg-white/5 border border-white/10 hover:border-primary-500/50 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-lg cursor-default overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-r {skill.color || 'from-primary-500 to-purple-500'} opacity-0 group-hover:opacity-15 transition-opacity duration-300"></div>
+                    <img 
+                      src={skill.icon} 
+                      alt={skill.name} 
+                      class="w-4 h-4 object-contain transition-transform duration-300 group-hover:scale-110 relative z-10" 
+                      onerror={(e) => {
+                        const target = e.currentTarget as HTMLElement;
+                        target.style.display = 'none';
+                      }}
+                    />
+                    <span class="text-gray-200 group-hover:text-white transition-colors duration-300 relative z-10 font-medium">
+                      {skill.name}
+                    </span>
+                  </div>
+                {/if}
               {/each}
             </div>
           </div>

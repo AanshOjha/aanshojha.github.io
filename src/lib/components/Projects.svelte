@@ -50,16 +50,20 @@
           <div class="relative mb-6 overflow-hidden rounded-lg bg-gradient-to-br from-primary-500/20 to-purple-500/20">
             <div class="aspect-video">
               {#if project.image && project.image !== "#"}
-                <!-- svelte-ignore event_directive_deprecated -->
                 <img 
                   src={"/" + project.image} 
                   alt={project.title}
                   class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  on:load={() => console.log(`✅ Image loaded: ${project.image}`)}
-                  on:error={(e) => {
+                  onload={() => console.log(`✅ Image loaded: ${project.image}`)}
+                  onerror={(e) => {
                     console.error(`❌ Image failed to load: ${project.image}`);
-                    e.target.style.display = 'none';
-                    e.target.parentElement.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gray-700"><div class="text-primary-400 text-center"><div class="mb-2">🖼️</div><div class="text-xs">Image not found</div></div></div>';
+                    const target = e.currentTarget as HTMLElement;
+                    if (target) {
+                      target.style.display = 'none';
+                      if (target.parentElement) {
+                        target.parentElement.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gray-700"><div class="text-primary-400 text-center"><div class="mb-2">🖼️</div><div class="text-xs">Image not found</div></div></div>';
+                      }
+                    }
                   }}
                 />
               {:else}
