@@ -121,24 +121,28 @@
             class="card-glass p-6 {sectionVisible ? 'animate-slide-up' : 'opacity-0'}"
             style="animation-delay: {1 + categoryIndex * 0.1}s;"
           >
-            <h4 class="text-lg font-semibold mb-4 text-primary-400">{category}</h4>
-            <div class="flex flex-wrap gap-2.5">
+            <h4 class="text-lg font-semibold mb-6 text-primary-400 border-b border-white/10 pb-3">{category}</h4>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-5 pt-2">
               {#each skillList as skill}
                 {#if typeof skill === 'string'}
-                  <span class="skill-tag">{skill}</span>
+                  <div class="flex items-center justify-center p-3 rounded-2xl bg-white/5 border border-white/10 text-sm font-medium text-gray-300 text-center">
+                    {skill}
+                  </div>
                 {:else}
-                  <div class="group relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-sm font-medium bg-white/5 border border-white/10 hover:border-primary-500/50 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-lg cursor-default overflow-hidden">
-                    <div class="absolute inset-0 bg-gradient-to-r {skill.color || 'from-primary-500 to-purple-500'} opacity-0 group-hover:opacity-15 transition-opacity duration-300"></div>
-                    <img 
-                      src={skill.icon} 
-                      alt={skill.name} 
-                      class="w-4 h-4 object-contain transition-transform duration-300 group-hover:scale-110 relative z-10" 
-                      onerror={(e) => {
-                        const target = e.currentTarget as HTMLElement;
-                        target.style.display = 'none';
-                      }}
-                    />
-                    <span class="text-gray-200 group-hover:text-white transition-colors duration-300 relative z-10 font-medium">
+                  <div class="group flex flex-col items-center justify-start text-center">
+                    <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center p-3 sm:p-3.5 shadow-lg group-hover:border-primary-500/50 group-hover:bg-white/10 group-hover:scale-105 group-hover:-translate-y-1 transition-all duration-300 cursor-default overflow-hidden">
+                      <div class="absolute inset-0 bg-gradient-to-br {skill.color || 'from-primary-500 to-purple-500'} opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                      <img 
+                        src={skill.icon} 
+                        alt={skill.name} 
+                        class="w-10 h-10 sm:w-12 sm:h-12 object-contain transition-transform duration-300 group-hover:scale-110 relative z-10 rounded-lg sm:rounded-xl" 
+                        onerror={(e) => {
+                          const target = e.currentTarget as HTMLElement;
+                          target.style.display = 'none';
+                        }}
+                      />
+                    </div>
+                    <span class="text-xs sm:text-sm font-medium text-gray-300 group-hover:text-white mt-2.5 transition-colors duration-300 leading-tight px-1">
                       {skill.name}
                     </span>
                   </div>
