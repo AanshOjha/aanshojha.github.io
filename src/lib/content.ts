@@ -19,7 +19,7 @@ export const heroContent = {
     'Computer Science Student'
   ],
   description: "I build software that combines scalable engineering with AI. From intelligent applications and backend systems to cloud deployments and distributed architectures, I enjoy turning ideas into reliable, real-world products while continuously exploring modern technologies.",
-  resumeUrl: "https://drive.google.com/file/d/1ZU7y5UcBsBnZNRbZVqRzrEnSHElG-hTL/view?usp=drive_link",
+  resumeUrl: "https://drive.google.com/file/d/1AkhMEUFKwdTdPbXpXAbMnpA-_JZRxkD1/view?usp=drive_link",
   buttons: {
     resume: "Download Resume",
     contact: "Get In Touch"

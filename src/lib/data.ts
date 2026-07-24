@@ -190,6 +190,6 @@ export const certifications = [
     issuer: "Udemy",
     date: "2024",
     credentialId: "XXXX-XXXX-XXXX-XXXX",
-    link: "https://drive.google.com/file/d/1O06YEKN8yjweqIwsbXOz1_gOvAWbVxUH/view?usp=drive_link"
+    link: "https://drive.google.com/file/d/1hP8HdrwModlhVcVljYXvwxcH-xqmwMuJ/view?usp=drive_link"
   }
 ];
